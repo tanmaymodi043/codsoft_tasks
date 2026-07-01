@@ -1,0 +1,111 @@
+import tkinter as tk
+from tkinter import messagebox
+
+# ---------------- Window ---------------- #
+root = tk.Tk()
+root.title("My To-Do List")
+root.geometry("500x600")
+root.configure(bg="#1e293b")
+root.resizable(False, False)
+
+# ---------------- Functions ---------------- #
+def add_task():
+    task = task_entry.get()
+    if task != "":
+        task_list.insert(tk.END, "⬜ " + task)
+        task_entry.delete(0, tk.END)
+    else:
+        messagebox.showwarning("Warning", "Enter a task!")
+
+def delete_task():
+    try:
+        selected = task_list.curselection()[0]
+        task_list.delete(selected)
+    except:
+        messagebox.showwarning("Warning", "Select a task!")
+
+def complete_task():
+    try:
+        selected = task_list.curselection()[0]
+        task = task_list.get(selected)
+
+        if task.startswith("⬜"):
+            task = task.replace("⬜", "✅", 1)
+            task_list.delete(selected)
+            task_list.insert(selected, task)
+    except:
+        messagebox.showwarning("Warning", "Select a task!")
+
+# ---------------- Title ---------------- #
+title = tk.Label(
+    root,
+    text="MY TO-DO LIST",
+    bg="#1e293b",
+    fg="cyan",
+    font=("Segoe UI", 24, "bold")
+)
+title.pack(pady=20)
+
+# ---------------- Entry ---------------- #
+task_entry = tk.Entry(
+    root,
+    font=("Segoe UI", 14),
+    width=30
+)
+task_entry.pack(ipady=8)
+
+# ---------------- Add Button ---------------- #
+add_btn = tk.Button(
+    root,
+    text="➕ Add Task",
+    command=add_task,
+    bg="#10b981",
+    fg="white",
+    font=("Segoe UI", 12, "bold"),
+    bd=0,
+    width=20
+)
+add_btn.pack(pady=15)
+
+# ---------------- Listbox ---------------- #
+task_list = tk.Listbox(
+    root,
+    font=("Segoe UI", 14),
+    width=40,
+    height=15,
+    bg="#334155",
+    fg="white",
+    selectbackground="#06b6d4",
+    bd=0
+)
+task_list.pack(pady=10)
+
+# ---------------- Buttons ---------------- #
+frame = tk.Frame(root, bg="#1e293b")
+frame.pack(pady=15)
+
+complete_btn = tk.Button(
+    frame,
+    text="✔ Complete",
+    command=complete_task,
+    bg="#3b82f6",
+    fg="white",
+    width=15,
+    font=("Segoe UI", 11, "bold"),
+    bd=0
+)
+complete_btn.grid(row=0, column=0, padx=10)
+
+delete_btn = tk.Button(
+    frame,
+    text="🗑 Delete",
+    command=delete_task,
+    bg="#ef4444",
+    fg="white",
+    width=15,
+    font=("Segoe UI", 11, "bold"),
+    bd=0
+)
+delete_btn.grid(row=0, column=1, padx=10)
+
+root.mainloop()
